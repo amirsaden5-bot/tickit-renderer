@@ -1,2 +1,7 @@
-# tickit-renderer
-TICKIT Social Media Rendering Engine
+# TICKIT renderer — local prototype v0.1
+
+Six deterministic layouts reconstructed from the approved flattened image references in `references/`. These are **not pixel-identical layered originals**. Visual approval is necessary before production. The references are archived, not used as backgrounds for new fixtures, so old dates, faces, crests and quotes are never silently reused. The supplied original logo is used as a white/turquoise variant. The default font is system Noto Sans Hebrew; a separately licensed font can be configured via `TICKIT_FONT`.
+
+Deploy the Docker container on an HTTPS-capable host with `TICKIT_RENDER_TOKEN` set to a long secret, and optionally `PORT`. Do not expose an unprotected render endpoint. No OpenAI or other paid API is called by this service. Hosting may cost money. `GET /health` checks availability. `POST /render` accepts JSON `{ "template": "weekly_match", "fields": {...} }` and `Authorization: Bearer <secret>`, returning JPEG binary. Required fields are defined in `render.py`. All image fields accept base64 or data URLs (not remote URLs), so n8n must retrieve and verify images and encode them first. All text is rendered in fixed coordinates. Customer photos are not AI-generated; consent is required. Cropping is used to fit the photo window.
+
+The `background` for match designs must be a verified player/stadium composition WITHOUT text, logos or fact labels. News/trivia backgrounds must be appropriate, rights-cleared subject imagery. Destination backgrounds and collage pictures must be verified city images. The renderer does not verify facts or image rights itself. This is a standalone renderer prototype, not a deployed integration. Do not enable the n8n production gate before wiring verified image inputs, Hebrew copy, renderer authentication, and visual checks.
